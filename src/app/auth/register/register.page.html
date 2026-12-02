@@ -1,0 +1,60 @@
+<ion-content>
+  <div class="register-container">
+    <div class="glass-card">
+
+      <div class="logo-container">
+        <img src="assets/icon/logo-easypiso.png" alt="EasyPiso Logo" class="logo-img">
+      </div>
+
+      <div class="header-text">
+        <h1>{{ 'REGISTER.TITULO' | translate }}</h1>
+        <p>{{ 'REGISTER.SUBTITULO' | translate }}</p>
+      </div>
+
+      <div class="form-container">
+
+        <div class="input-group">
+          <label class="input-label">{{ 'REGISTER.NOMBRE' | translate }}</label>
+          <ion-input
+            class="custom-input"
+            type="text"
+            [placeholder]="'REGISTER.NOMBRE' | translate"
+            [(ngModel)]="nombre">
+          </ion-input>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">{{ 'REGISTER.CORREO' | translate }}</label>
+          <ion-input
+            class="custom-input"
+            type="email"
+            [placeholder]="'REGISTER.CORREO' | translate"
+            [(ngModel)]="email">
+          </ion-input>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">{{ 'REGISTER.CONTRASENA' | translate }}</label>
+          <ion-input
+            class="custom-input"
+            type="password"
+            [placeholder]="'REGISTER.CONTRASENA' | translate"
+            [(ngModel)]="pass">
+          </ion-input>
+        </div>
+
+        <ion-button class="register-button" (click)="registrar()" expand="block" shape="round">
+          {{ 'REGISTER.BOTON' | translate }}
+        </ion-button>
+
+      </div>
+
+      <div class="footer-link">
+        <ion-button fill="clear" size="small" routerLink="/login">
+          {{ 'REGISTER.YA_CUENTA' | translate }} <strong>{{ 'REGISTER.INICIA' | translate }}</strong>
+        </ion-button>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

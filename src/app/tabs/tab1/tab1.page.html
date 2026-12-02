@@ -1,0 +1,110 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="irAjustes()">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" [scrollY]="true">
+  <div class="progress-bar">
+    <div class="progress-bar-fill" style="width: 50%;"></div>
+  </div>
+
+  <div class="header-container">
+    <div class="icon-wrapper">
+      <ion-icon name="person-circle-outline"></ion-icon>
+    </div>
+    <h2>Tu Perfil de Convivencia</h2>
+    <p>Ayúdanos a encontrar tu match perfecto.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <ion-icon name="camera-outline"></ion-icon>
+      <h3>Tus Fotos</h3>
+    </div>
+    <p class="section-subtitle">Sube al menos una foto de perfil.</p>
+    <div class="photo-grid">
+      <div class="photo-uploader">
+        <div *ngIf="imagenPortada" class="photo-preview" [style.background-image]="'url(' + imagenPortada + ')'">
+          <ion-button (click)="eliminarFoto(1)" class="delete-photo-btn" fill="clear" shape="round">
+            <ion-icon name="close-circle"></ion-icon>
+          </ion-button>
+        </div>
+        <div *ngIf="!imagenPortada" class="photo-placeholder" (click)="foto1.click()">
+          <ion-icon name="add-outline"></ion-icon>
+          <p>Foto Principal</p>
+        </div>
+        <ion-spinner *ngIf="cargando1"></ion-spinner>
+        <input type="file" #foto1 (change)="seleccionarFoto($event, 1)" hidden accept="image/*">
+      </div>
+      <div class="photo-uploader">
+        <div *ngIf="imagenSecundaria" class="photo-preview" [style.background-image]="'url(' + imagenSecundaria + ')'">
+          <ion-button (click)="eliminarFoto(2)" class="delete-photo-btn" fill="clear" shape="round">
+            <ion-icon name="close-circle"></ion-icon>
+          </ion-button>
+        </div>
+        <div *ngIf="!imagenSecundaria" class="photo-placeholder" (click)="foto2.click()">
+          <ion-icon name="add-outline"></ion-icon>
+          <p>Opcional</p>
+        </div>
+        <ion-spinner *ngIf="cargando2"></ion-spinner>
+        <input type="file" #foto2 (change)="seleccionarFoto($event, 2)" hidden accept="image/*">
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <ion-icon name="person-outline"></ion-icon>
+      <h3>Sobre Ti</h3>
+    </div>
+    <ion-item lines="none" class="input-field">
+      <ion-label position="stacked">¿Qué edad tienes?</ion-label>
+      <ion-input type="number" placeholder="Ej: 22" [(ngModel)]="edad"></ion-input>
+    </ion-item>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <ion-icon name="sparkles-outline"></ion-icon>
+      <h3>Tus Cualidades</h3>
+      <ion-chip [color]="totalSeleccionadas() >= 3 ? 'success' : 'medium'">
+        {{ totalSeleccionadas() }} / 3
+      </ion-chip>
+    </div>
+    <p class="section-subtitle">Elige al menos 3 que te definan.</p>
+    <div class="qualities-container">
+      <ion-chip *ngFor="let c of listaCualidades" [outline]="!c.seleccionada" (click)="toggleCualidad(c)">
+        {{ c.nombre }}
+      </ion-chip>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <ion-icon name="leaf-outline"></ion-icon>
+      <h3>Hábitos</h3>
+    </div>
+    <ion-item lines="none" class="toggle-field">
+      <ion-label>¿Fumas?</ion-label>
+      <ion-toggle slot="end" [(ngModel)]="fumador"></ion-toggle>
+    </ion-item>
+    <ion-item lines="none" class="toggle-field">
+      <ion-label>¿Tienes mascotas?</ion-label>
+      <ion-toggle slot="end" [(ngModel)]="mascotas"></ion-toggle>
+    </ion-item>
+  </div>
+
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-toolbar>
+    <ion-button (click)="guardarPaso1()" expand="block" shape="round" class="continue-button" [disabled]="!edad || totalSeleccionadas() < 3 || !imagenPortada">
+      Continuar al Paso 2
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

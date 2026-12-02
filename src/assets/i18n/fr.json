@@ -1,0 +1,72 @@
+{
+  "TABS": {
+    "MATCH": "Match",
+    "CHATS": "Chats"
+  },
+  "LOGIN": {
+    "TITULO": "Bon retour",
+    "SUBTITULO": "Trouvez votre colocataire idéal.",
+    "CORREO": "Email",
+    "CONTRASENA": "Mot de passe",
+    "BOTON": "CONNEXION",
+    "NO_CUENTA": "Pas de compte?",
+    "REGISTRATE": "S'inscrire"
+  },
+  "REGISTER": {
+    "TITULO": "Créez votre compte",
+    "SUBTITULO": "Ça ne prendra qu'une minute.",
+    "NOMBRE": "Nom complet",
+    "CORREO": "Email",
+    "CONTRASENA": "Mot de passe",
+    "BOTON": "CRÉER UN COMPTE",
+    "YA_CUENTA": "Vous avez déjà un compte?",
+    "INICIA": "Se connecter"
+  },
+  "AJUSTES": {
+    "TITULO": "Paramètres",
+    "BUSCAR": "Rechercher dans les paramètres...",
+    "CUENTA": "MON COMPTE",
+    "EDITAR_PERFIL": "Modifier le profil",
+    "CAMBIAR_CONTRASENA": "Changer le mot de passe",
+    "ELIMINAR_CUENTA": "Supprimer le compte",
+    "GUARDAR_CAMBIOS": "Sauvegarder",
+    "GUARDANDO": "Sauvegarde...",
+    "CONTRASENA_ACTUAL": "Mot de passe actuel",
+    "NUEVA_CONTRASENA": "Nouveau mot de passe",
+    "NUEVA_CONTRASENA_PLACEHOLDER": "Minimum 6 caractères",
+    "CONFIRMAR_CONTRASENA": "Confirmer le nouveau mot de passe",
+    "CONTRASENAS_NO_COINCIDEN": "Les mots de passe ne correspondent pas",
+    "NOTIFICACIONES": "NOTIFICATIONS",
+    "NOTIF_PUSH": "Notifications push",
+    "NOTIF_MATCHES": "Nouveaux matchs",
+    "NOTIF_MENSAJES": "Nouveaux messages",
+    "NOTIF_ZONA": "Profils dans votre zone",
+    "NOTIF_PERFIL": "Rappel de profil incomplet",
+    "APARIENCIA": "APPARENCE",
+    "TEMA": "Thème",
+    "CLARO": "Clair",
+    "OSCURO": "Sombre",
+    "AUTO": "Auto",
+    "TAMANO_TEXTO": "Taille du texte",
+    "IDIOMA": "LANGUE",
+    "CERRAR_SESION": "Se déconnecter"
+  },
+  "CHAT": {
+    "ESCRIBE": "Écrire un message...",
+    "EN_LINEA": "En ligne",
+    "ESCRIBIENDO": "en train d'écrire...",
+    "INICIA": "Commencez la conversation",
+    "ROMPE": "Brisez la glace! Envoyez le premier message à"
+  },
+  "CHATS": {
+    "TITULO": "Chats",
+    "SIN_CONVERSACIONES": "Pas de conversations",
+    "SIN_CONVERSACIONES_DESC": "Quand vous matchez avec quelqu'un et lui écrivez, cela apparaîtra ici."
+  },
+  "MATCH": {
+    "TITULO": "Découvrir",
+    "FIN": "Vous avez atteint la fin!",
+    "FIN_DESC": "Pas plus de profils disponibles pour l'instant. Réessayez plus tard!",
+    "RECARGAR": "Recharger"
+  }
+}

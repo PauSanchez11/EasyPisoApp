@@ -1,0 +1,164 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Mi Perfil</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irAjustes()">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="perfil-content">
+
+  <div *ngIf="cargando" class="skeleton-container">
+    <div class="skeleton-hero"></div>
+    <div class="skeleton-body">
+      <ion-skeleton-text [animated]="true" style="width:60%;height:28px;border-radius:8px;"></ion-skeleton-text>
+      <ion-skeleton-text [animated]="true" style="width:40%;height:18px;border-radius:8px;margin-top:8px;"></ion-skeleton-text>
+      <ion-skeleton-text [animated]="true" style="width:100%;height:100px;border-radius:16px;margin-top:24px;"></ion-skeleton-text>
+    </div>
+  </div>
+
+  <div *ngIf="!cargando && perfil" class="perfil-wrapper">
+
+    <div class="hero-section">
+      <div class="hero-image"
+           [style.background-image]="perfil.imagenPortada ? 'url(' + perfil.imagenPortada + ')' : 'none'"
+           [class.no-photo]="!perfil.imagenPortada">
+        <div *ngIf="!perfil.imagenPortada" class="no-photo-placeholder">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-info">
+          <h1 class="hero-name">{{ perfil.nombre }}, {{ perfil.edad }}</h1>
+          <div class="hero-location" *ngIf="perfil.zonaPreferida">
+            <ion-icon name="location-outline"></ion-icon>
+            <span>{{ perfil.zonaPreferida }}</span>
+          </div>
+        </div>
+
+        <div class="foto-actions">
+          <button class="foto-btn" (click)="abrirSelectorFoto(1)" [disabled]="guardandoFoto">
+            <ion-icon name="pencil-outline"></ion-icon>
+          </button>
+          <button class="foto-btn foto-btn-delete" *ngIf="perfil.imagenPortada" (click)="eliminarFoto(1)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <input id="inputFoto1" type="file" accept="image/*" hidden (change)="seleccionarFoto($event, 1)">
+
+      <button class="fab-edit" (click)="irAjustes()">
+        <ion-icon name="pencil-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="content-section">
+
+      <div class="info-card budget-card">
+        <div class="budget-icon">
+          <ion-icon name="cash-outline"></ion-icon>
+        </div>
+        <div class="budget-info">
+          <span class="budget-label">Presupuesto mensual</span>
+          <span class="budget-amount">
+            {{ perfil.presupuesto }}€
+            <span class="budget-month">/ mes</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="info-card habits-card">
+        <h3 class="card-title">
+          <ion-icon name="home-outline"></ion-icon>
+          Hábitos de convivencia
+        </h3>
+        <div class="habits-grid">
+          <div class="habit-item" [class.active]="!perfil.fumador" [class.inactive]="perfil.fumador">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <span>{{ perfil.fumador ? 'Fumador' : 'No fumador' }}</span>
+          </div>
+          <div class="habit-item" [class.active]="perfil.mascotas" [class.inactive]="!perfil.mascotas">
+            <ion-icon name="paw-outline"></ion-icon>
+            <span>{{ perfil.mascotas ? 'Con mascotas' : 'Sin mascotas' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card" *ngIf="perfil.cualidades && perfil.cualidades.length > 0">
+        <h3 class="card-title">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          Así soy yo
+        </h3>
+        <div class="chips-container">
+          <span
+            class="chip"
+            *ngFor="let cualidad of perfil.cualidades; let i = index"
+            [style.background-color]="getColorChip(i) + '20'"
+            [style.color]="getColorChip(i)"
+            [style.border-color]="getColorChip(i) + '40'">
+            {{ cualidad }}
+          </span>
+        </div>
+      </div>
+
+      <div class="info-card" *ngIf="perfil.hobbies">
+        <h3 class="card-title">
+          <ion-icon name="game-controller-outline"></ion-icon>
+          Hobbies e intereses
+        </h3>
+        <p class="hobbies-text">{{ perfil.hobbies }}</p>
+      </div>
+
+      <div class="info-card">
+        <h3 class="card-title">
+          <ion-icon name="star-outline"></ion-icon>
+          Foto adicional
+
+        </h3>
+        <div class="secondary-photo-wrapper">
+          <div class="secondary-photo"
+               *ngIf="perfil.imagenSecundaria"
+               [style.background-image]="'url(' + perfil.imagenSecundaria + ')'">
+          </div>
+          <div class="secondary-photo no-secondary-photo" *ngIf="!perfil.imagenSecundaria">
+            <ion-icon name="camera-outline"></ion-icon>
+            <span>Sin foto adicional</span>
+          </div>
+          <div class="secondary-foto-actions">
+            <button class="foto-btn" (click)="abrirSelectorFoto(2)" [disabled]="guardandoFoto">
+              <ion-icon name="camera-outline"></ion-icon>
+              {{ perfil.imagenSecundaria ? 'Cambiar' : 'Añadir foto' }}
+            </button>
+            <button class="foto-btn foto-btn-delete" *ngIf="perfil.imagenSecundaria" (click)="eliminarFoto(2)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+        <input id="inputFoto2" type="file" accept="image/*" hidden (change)="seleccionarFoto($event, 2)">
+      </div>
+
+      <div class="saving-overlay" *ngIf="guardandoFoto">
+        <div class="saving-pill">
+          <ion-icon name="camera-outline"></ion-icon>
+          Guardando foto...
+        </div>
+      </div>
+
+      <button class="logout-btn" (click)="cerrarSesion()">
+        <ion-icon name="log-out-outline"></ion-icon>
+        Cerrar sesión
+      </button>
+
+    </div>
+  </div>
+
+  <div *ngIf="!cargando && !perfil" class="empty-state">
+    <ion-icon name="person-outline"></ion-icon>
+    <h3>No se pudo cargar el perfil</h3>
+    <ion-button fill="clear" (click)="cargarPerfil()">Reintentar</ion-button>
+  </div>
+
+</ion-content>

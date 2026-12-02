@@ -1,0 +1,242 @@
+ion-content {
+  --background: #f9f9f9;
+}
+
+ion-toolbar {
+  --background: #f9f9f9;
+}
+
+.progress-bar {
+  height: 6px;
+  background-color: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #334155, #64748b, #334155);
+  background-size: 200% 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.header-container {
+  text-align: center;
+  margin-bottom: 24px;
+  animation: fadeSlideIn 0.6s ease-out;
+
+  .icon-wrapper {
+    background-color: #334155;
+    color: white;
+    border-radius: 50%;
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 20px rgba(51, 65, 85, 0.3);
+    animation: pulse-icon 3s infinite ease-in-out;
+
+    ion-icon {
+      font-size: 36px;
+    }
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #334155;
+    margin: 0;
+  }
+
+  p {
+    font-size: 16px;
+    color: #64748b;
+  }
+
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-icon {
+  0%, 100% { box-shadow: 0 8px 20px rgba(51, 65, 85, 0.3); }
+  50% { box-shadow: 0 8px 28px rgba(51, 65, 85, 0.5); }
+}
+
+.section-card {
+  background: white;
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  animation: fadeSlideIn 0.5s ease-out;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+
+  ion-icon {
+    font-size: 20px;
+    color: #334155;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+    flex: 1;
+  }
+}
+
+.section-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0 0 16px 0;
+  padding-left: 28px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.photo-uploader {
+  position: relative;
+  width: 100%;
+  padding-top: 120%;
+  border-radius: 16px;
+  overflow: hidden;
+
+  .photo-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #f1f5f9;
+    border: 2px dashed #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    ion-icon {
+      font-size: 32px;
+      color: #94a3b8;
+      transition: transform 0.3s ease;
+    }
+
+    p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin: 4px 0 0 0;
+    }
+
+    &:hover {
+      background: #e2e8f0;
+      border-color: #334155;
+
+      ion-icon {
+        transform: scale(1.2);
+        color: #334155;
+      }
+    }
+  }
+
+  .photo-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    animation: fadeSlideIn 0.4s ease-out;
+  }
+
+  .delete-photo-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    --color: white;
+    --background: rgba(0, 0, 0, 0.5);
+    --background-activated: rgba(0, 0, 0, 0.7);
+  }
+
+  ion-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.input-field {
+  --background: #f1f5f9;
+  border-radius: 12px;
+  padding-left: 12px;
+  margin-top: 8px;
+  transition: all 0.3s ease;
+}
+
+.qualities-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+ion-chip {
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.toggle-field {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+ion-footer {
+  background: #f9f9f9;
+}
+
+.continue-button {
+  --background: #334155;
+  --background-activated: #475569;
+  --box-shadow: 0 10px 20px -5px rgba(51, 65, 85, 0.4);
+  height: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 8px 16px;
+  transition: transform 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

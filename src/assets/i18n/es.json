@@ -1,0 +1,72 @@
+{
+  "TABS": {
+    "MATCH": "Match",
+    "CHATS": "Chats"
+  },
+  "LOGIN": {
+    "TITULO": "Bienvenido de nuevo",
+    "SUBTITULO": "Encuentra tu compañero de piso ideal.",
+    "CORREO": "Correo Electrónico",
+    "CONTRASENA": "Contraseña",
+    "BOTON": "ENTRAR",
+    "NO_CUENTA": "¿No tienes cuenta?",
+    "REGISTRATE": "Regístrate"
+  },
+  "REGISTER": {
+    "TITULO": "Crea tu cuenta",
+    "SUBTITULO": "Solo te llevará un minuto.",
+    "NOMBRE": "Nombre Completo",
+    "CORREO": "Correo Electrónico",
+    "CONTRASENA": "Contraseña",
+    "BOTON": "CREAR CUENTA",
+    "YA_CUENTA": "¿Ya tienes cuenta?",
+    "INICIA": "Inicia sesión"
+  },
+  "AJUSTES": {
+    "TITULO": "Ajustes",
+    "BUSCAR": "Buscar en ajustes...",
+    "CUENTA": "MI CUENTA",
+    "EDITAR_PERFIL": "Editar Perfil",
+    "CAMBIAR_CONTRASENA": "Cambiar Contraseña",
+    "ELIMINAR_CUENTA": "Eliminar Cuenta",
+    "GUARDAR_CAMBIOS": "Guardar cambios",
+    "GUARDANDO": "Guardando...",
+    "CONTRASENA_ACTUAL": "Contraseña actual",
+    "NUEVA_CONTRASENA": "Nueva contraseña",
+    "NUEVA_CONTRASENA_PLACEHOLDER": "Mínimo 6 caracteres",
+    "CONFIRMAR_CONTRASENA": "Confirmar nueva contraseña",
+    "CONTRASENAS_NO_COINCIDEN": "Las contraseñas no coinciden",
+    "NOTIFICACIONES": "NOTIFICACIONES",
+    "NOTIF_PUSH": "Notificaciones push",
+    "NOTIF_MATCHES": "Nuevos matches",
+    "NOTIF_MENSAJES": "Mensajes nuevos",
+    "NOTIF_ZONA": "Perfiles en tu zona",
+    "NOTIF_PERFIL": "Recordatorio de perfil incompleto",
+    "APARIENCIA": "APARIENCIA",
+    "TEMA": "Tema",
+    "CLARO": "Claro",
+    "OSCURO": "Oscuro",
+    "AUTO": "Auto",
+    "TAMANO_TEXTO": "Tamaño de texto",
+    "IDIOMA": "IDIOMA",
+    "CERRAR_SESION": "Cerrar Sesión"
+  },
+  "CHAT": {
+    "ESCRIBE": "Escribe un mensaje...",
+    "EN_LINEA": "En línea",
+    "ESCRIBIENDO": "escribiendo...",
+    "INICIA": "Inicia la conversación",
+    "ROMPE": "¡Rompe el hielo! Envía el primer mensaje a"
+  },
+  "CHATS": {
+    "TITULO": "Chats",
+    "SIN_CONVERSACIONES": "Sin conversaciones",
+    "SIN_CONVERSACIONES_DESC": "Cuando hagas match con alguien y le escribas, aparecerá aquí."
+  },
+  "MATCH": {
+    "TITULO": "Descubrir",
+    "FIN": "¡Has llegado al final!",
+    "FIN_DESC": "No hay más perfiles disponibles por ahora. ¡Vuelve a intentarlo más tarde!",
+    "RECARGAR": "Volver a cargar"
+  }
+}

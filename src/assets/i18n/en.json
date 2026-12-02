@@ -1,0 +1,72 @@
+{
+  "TABS": {
+    "MATCH": "Match",
+    "CHATS": "Chats"
+  },
+  "LOGIN": {
+    "TITULO": "Welcome back",
+    "SUBTITULO": "Find your ideal flatmate.",
+    "CORREO": "Email",
+    "CONTRASENA": "Password",
+    "BOTON": "LOGIN",
+    "NO_CUENTA": "Don't have an account?",
+    "REGISTRATE": "Sign up"
+  },
+  "REGISTER": {
+    "TITULO": "Create your account",
+    "SUBTITULO": "It will only take a minute.",
+    "NOMBRE": "Full Name",
+    "CORREO": "Email",
+    "CONTRASENA": "Password",
+    "BOTON": "CREATE ACCOUNT",
+    "YA_CUENTA": "Already have an account?",
+    "INICIA": "Log in"
+  },
+  "AJUSTES": {
+    "TITULO": "Settings",
+    "BUSCAR": "Search settings...",
+    "CUENTA": "MY ACCOUNT",
+    "EDITAR_PERFIL": "Edit Profile",
+    "CAMBIAR_CONTRASENA": "Change Password",
+    "ELIMINAR_CUENTA": "Delete Account",
+    "GUARDAR_CAMBIOS": "Save changes",
+    "GUARDANDO": "Saving...",
+    "CONTRASENA_ACTUAL": "Current password",
+    "NUEVA_CONTRASENA": "New password",
+    "NUEVA_CONTRASENA_PLACEHOLDER": "Minimum 6 characters",
+    "CONFIRMAR_CONTRASENA": "Confirm new password",
+    "CONTRASENAS_NO_COINCIDEN": "Passwords do not match",
+    "NOTIFICACIONES": "NOTIFICATIONS",
+    "NOTIF_PUSH": "Push notifications",
+    "NOTIF_MATCHES": "New matches",
+    "NOTIF_MENSAJES": "New messages",
+    "NOTIF_ZONA": "Profiles in your area",
+    "NOTIF_PERFIL": "Incomplete profile reminder",
+    "APARIENCIA": "APPEARANCE",
+    "TEMA": "Theme",
+    "CLARO": "Light",
+    "OSCURO": "Dark",
+    "AUTO": "Auto",
+    "TAMANO_TEXTO": "Text size",
+    "IDIOMA": "LANGUAGE",
+    "CERRAR_SESION": "Log out"
+  },
+  "CHAT": {
+    "ESCRIBE": "Write a message...",
+    "EN_LINEA": "Online",
+    "ESCRIBIENDO": "typing...",
+    "INICIA": "Start the conversation",
+    "ROMPE": "Break the ice! Send the first message to"
+  },
+  "CHATS": {
+    "TITULO": "Chats",
+    "SIN_CONVERSACIONES": "No conversations",
+    "SIN_CONVERSACIONES_DESC": "When you match with someone and write to them, it will appear here."
+  },
+  "MATCH": {
+    "TITULO": "Discover",
+    "FIN": "You've reached the end!",
+    "FIN_DESC": "No more profiles available right now. Try again later!",
+    "RECARGAR": "Reload"
+  }
+}

@@ -1,0 +1,116 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3" text="" icon="arrow-back-outline"></ion-back-button>
+    </ion-buttons>
+
+    <div class="chat-header">
+      <ion-avatar class="chat-avatar">
+        <img [src]="fotoUsuario" />
+      </ion-avatar>
+      <div class="header-text">
+        <div class="user-name">{{ nombreUsuario }}</div>
+        <div class="status" [class.escribiendo-activo]="otroUsuarioEscribiendo">
+          {{ otroUsuarioEscribiendo ? ('CHAT.ESCRIBIENDO' | translate) : ('CHAT.EN_LINEA' | translate) }}
+        </div>
+      </div>
+    </div>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="togglePaleta($event)">
+        <ion-icon name="color-palette-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="irAjustes()">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="chat-content-wrapper">
+  <div class="background-layer" [style.background-color]="colorFondo">
+    <div class="background-pattern"></div>
+  </div>
+
+  <div class="color-palette-container" [class.visible]="mostrarPaleta">
+    <div class="color-grid">
+      <div *ngFor="let color of colores" class="color-swatch" [style.background]="color" (click)="seleccionarColor(color)"></div>
+    </div>
+  </div>
+
+  <div *ngIf="cargandoMensajes" class="loading-container">
+    <ion-spinner name="crescent" color="medium"></ion-spinner>
+  </div>
+
+  <div #chatContainer class="chat-container" (click)="mostrarPaleta = false" *ngIf="!cargandoMensajes">
+
+    <div *ngIf="mensajes.length === 0" class="empty-chat-container">
+      <img src="assets/icon/chat-bubble.svg" alt="Start chatting">
+      <h3>{{ 'CHAT.INICIA' | translate }}</h3>
+      <p>{{ 'CHAT.ROMPE' | translate }} {{ nombreUsuario }}.</p>
+    </div>
+
+    <div *ngFor="let msg of mensajes" class="message-wrapper" [ngClass]="'wrapper-' + msg.tipo">
+
+
+      <div *ngIf="msg.tipo === 'sistema' && !primerMensajeEnviado" class="match-system-message">
+        <div class="match-system-inner">
+          <span class="match-system-emoji">🎉</span>
+          <p class="match-system-text">{{ msg.texto }}</p>
+        </div>
+      </div>
+
+
+      <div *ngIf="msg.tipo !== 'sistema'" class="message-bubble" [ngClass]="'bubble-' + msg.tipo">
+        <div class="bubble-content">
+
+          <p class="message-text">{{ msg.texto }}</p>
+          <div class="message-meta" *ngIf="msg.tipo === 'enviado'">
+            <span class="message-timestamp">{{ msg.fecha }}</span>
+            <span class="ticks" [class.leido]="msg.leido">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 5.5L4.5 9L11 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 5.5L8.5 9L15 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="message-meta" *ngIf="msg.tipo === 'recibido'">
+            <span class="message-timestamp">{{ msg.fecha }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div *ngIf="otroUsuarioEscribiendo" class="message-wrapper wrapper-recibido">
+      <div class="message-bubble bubble-recibido typing-bubble">
+        <div class="typing-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-toolbar class="chat-input-toolbar">
+    <ion-textarea
+      [(ngModel)]="nuevoMensaje"
+      [placeholder]="'CHAT.ESCRIBE' | translate"
+      class="chat-input"
+      [autoGrow]="true"
+      (keyup.enter)="enviarMensaje()"
+      (ionInput)="onEscribiendo()">
+    </ion-textarea>
+    <div slot="end" class="send-button-wrapper">
+      <button class="send-button" (click)="enviarMensaje()" [disabled]="!nuevoMensaje.trim()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="22" height="22">
+          <path fill="white" d="M470.3 271.15L43.16 447.31a7.83 7.83 0 01-11.16-7V327a8 8 0 016.51-7.86l247.62-47c17.36-3.29 17.36-28.15 0-31.44l-247.62-47a8 8 0 01-6.51-7.86V72.55a7.83 7.83 0 0111.16-7L470.3 241.76a16 16 0 010 29.39z"/>
+        </svg>
+      </button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

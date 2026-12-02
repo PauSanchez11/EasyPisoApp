@@ -1,0 +1,192 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3" text="Atrás"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'AJUSTES.TITULO' | translate }}</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [placeholder]="'AJUSTES.BUSCAR' | translate"
+      (ionInput)="filtrarAjustes($event)"
+      class="ajustes-searchbar">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ajustes-container">
+    <ng-container *ngFor="let seccion of secciones">
+      <div *ngIf="seccion.visible">
+
+
+        <ng-container *ngIf="seccion.id === 'sesion'">
+          <div class="logout-container">
+            <button class="logout-btn" (click)="cerrarSesion()">
+              <ion-icon name="log-out-outline"></ion-icon>
+              {{ 'AJUSTES.CERRAR_SESION' | translate }}
+            </button>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="seccion.id !== 'sesion'">
+          <div class="seccion-card">
+
+            <div class="seccion-header" (click)="toggleSection(seccion.id)">
+              <div class="seccion-header-left">
+                <div class="seccion-icon-wrapper">
+                  <ion-icon [name]="getSeccionIcon(seccion.id)"></ion-icon>
+                </div>
+                <span class="seccion-titulo">{{ 'AJUSTES.' + seccion.id.toUpperCase() | translate }}</span>
+              </div>
+              <ion-icon
+                class="seccion-chevron"
+                [class.abierto]="seccionAbierta === seccion.id"
+                name="chevron-down-outline">
+              </ion-icon>
+            </div>
+
+            <div class="seccion-body" *ngIf="seccionAbierta === seccion.id">
+
+              <ng-container *ngIf="seccion.id === 'cuenta'">
+
+                <div class="opcion-item" (click)="toggleOpcion('perfil')">
+                  <ion-icon name="person-circle-outline" class="opcion-icon"></ion-icon>
+                  <span class="opcion-label">{{ 'AJUSTES.EDITAR_PERFIL' | translate }}</span>
+                  <ion-icon class="opcion-chevron" [name]="opcionAbierta === 'perfil' ? 'chevron-up-outline' : 'chevron-forward-outline'"></ion-icon>
+                </div>
+                <div *ngIf="opcionAbierta === 'perfil'" class="option-content">
+                  <div class="input-field">
+                    <label>{{ 'REGISTER.NOMBRE' | translate }}</label>
+                    <ion-input fill="outline" [(ngModel)]="nombreCompleto" [placeholder]="'REGISTER.NOMBRE' | translate" [clearInput]="true"></ion-input>
+                    <span class="error-message" *ngIf="erroresPerfil.nombre">{{ erroresPerfil.nombre }}</span>
+                  </div>
+                  <div class="input-field">
+                    <label>{{ 'LOGIN.CORREO' | translate }}</label>
+                    <ion-input fill="outline" type="email" [(ngModel)]="correoElectronico" [placeholder]="'LOGIN.CORREO' | translate" [clearInput]="true"></ion-input>
+                    <span class="error-message" *ngIf="erroresPerfil.correo">{{ erroresPerfil.correo }}</span>
+                  </div>
+                  <button class="save-btn" (click)="guardarPerfil()" [disabled]="guardandoPerfil">
+                    {{ guardandoPerfil ? ('AJUSTES.GUARDANDO' | translate) : ('AJUSTES.GUARDAR_CAMBIOS' | translate) }}
+                  </button>
+                </div>
+
+                <div class="opcion-divider"></div>
+
+                <div class="opcion-item" (click)="toggleOpcion('contrasena')">
+                  <ion-icon name="lock-closed-outline" class="opcion-icon"></ion-icon>
+                  <span class="opcion-label">{{ 'AJUSTES.CAMBIAR_CONTRASENA' | translate }}</span>
+                  <ion-icon class="opcion-chevron" [name]="opcionAbierta === 'contrasena' ? 'chevron-up-outline' : 'chevron-forward-outline'"></ion-icon>
+                </div>
+                <div *ngIf="opcionAbierta === 'contrasena'" class="option-content">
+                  <div class="input-field">
+                    <label>{{ 'AJUSTES.CONTRASENA_ACTUAL' | translate }}</label>
+                    <ion-input fill="outline" type="password" [(ngModel)]="contrasenaActual" [placeholder]="'AJUSTES.CONTRASENA_ACTUAL' | translate" [clearInput]="true"></ion-input>
+                  </div>
+                  <div class="input-field">
+                    <label>{{ 'AJUSTES.NUEVA_CONTRASENA' | translate }}</label>
+                    <ion-input fill="outline" type="password" [(ngModel)]="nuevaContrasena" [placeholder]="'AJUSTES.NUEVA_CONTRASENA_PLACEHOLDER' | translate" [clearInput]="true"></ion-input>
+                  </div>
+                  <div class="input-field">
+                    <label>{{ 'AJUSTES.CONFIRMAR_CONTRASENA' | translate }}</label>
+                    <ion-input fill="outline" type="password" [(ngModel)]="confirmarContrasena" [placeholder]="'AJUSTES.CONFIRMAR_CONTRASENA' | translate" [clearInput]="true"></ion-input>
+                    <span class="error-message" *ngIf="nuevaContrasena && confirmarContrasena && nuevaContrasena !== confirmarContrasena">
+                      {{ 'AJUSTES.CONTRASENAS_NO_COINCIDEN' | translate }}
+                    </span>
+                  </div>
+                  <button class="save-btn" (click)="guardarContrasena()">{{ 'AJUSTES.CAMBIAR_CONTRASENA' | translate }}</button>
+                </div>
+
+                <div class="opcion-divider"></div>
+
+                <div class="opcion-item opcion-danger" (click)="eliminarCuenta()">
+                  <ion-icon name="trash-outline" class="opcion-icon danger"></ion-icon>
+                  <span class="opcion-label danger">{{ 'AJUSTES.ELIMINAR_CUENTA' | translate }}</span>
+                  <ion-icon class="opcion-chevron" name="chevron-forward-outline"></ion-icon>
+                </div>
+              </ng-container>
+
+              <ng-container *ngIf="seccion.id === 'notificaciones'">
+                <div class="toggle-item">
+                  <ion-icon name="notifications-outline" class="opcion-icon"></ion-icon>
+                  <span class="opcion-label">{{ 'AJUSTES.NOTIF_PUSH' | translate }}</span>
+                  <ion-toggle [(ngModel)]="notifPush" (ionChange)="toggleNotifPush()"></ion-toggle>
+                </div>
+                <div class="opcion-divider"></div>
+                <div class="toggle-item">
+                  <ion-icon name="heart-outline" class="opcion-icon"></ion-icon>
+                  <span class="opcion-label">{{ 'AJUSTES.NOTIF_MATCHES' | translate }}</span>
+                  <ion-toggle [(ngModel)]="notifMatches" (ionChange)="toggleNotifMatches()"></ion-toggle>
+                </div>
+                <div class="opcion-divider"></div>
+                <div class="toggle-item">
+                  <ion-icon name="chatbubble-outline" class="opcion-icon"></ion-icon>
+                  <span class="opcion-label">{{ 'AJUSTES.NOTIF_MENSAJES' | translate }}</span>
+                  <ion-toggle [(ngModel)]="notifMensajes" (ionChange)="toggleNotifMensajes()"></ion-toggle>
+                </div>
+                <div class="opcion-divider"></div>
+                <div class="toggle-item">
+                  <ion-icon name="location-outline" class="opcion-icon"></ion-icon>
+                  <span class="opcion-label">{{ 'AJUSTES.NOTIF_ZONA' | translate }}</span>
+                  <ion-toggle [(ngModel)]="notifZona" (ionChange)="toggleNotifZona()"></ion-toggle>
+                </div>
+                <div class="opcion-divider"></div>
+                <div class="toggle-item">
+                  <ion-icon name="person-outline" class="opcion-icon"></ion-icon>
+                  <span class="opcion-label">{{ 'AJUSTES.NOTIF_PERFIL' | translate }}</span>
+                  <ion-toggle [(ngModel)]="notifPerfil" (ionChange)="toggleNotifPerfil()"></ion-toggle>
+                </div>
+              </ng-container>
+
+              <ng-container *ngIf="seccion.id === 'apariencia'">
+                <div class="apariencia-grupo">
+                  <span class="apariencia-label">{{ 'AJUSTES.TEMA' | translate }}</span>
+                  <div class="tema-botones">
+                    <button class="tema-btn" [class.activo]="temaSeleccionado === 'light'" (click)="aplicarTema('light')">
+                      <ion-icon name="sunny-outline"></ion-icon>
+                      <span>{{ 'AJUSTES.CLARO' | translate }}</span>
+                    </button>
+                    <button class="tema-btn" [class.activo]="temaSeleccionado === 'dark'" (click)="aplicarTema('dark')">
+                      <ion-icon name="moon-outline"></ion-icon>
+                      <span>{{ 'AJUSTES.OSCURO' | translate }}</span>
+                    </button>
+                    <button class="tema-btn" [class.activo]="temaSeleccionado === 'auto'" (click)="aplicarTema('auto')">
+                      <ion-icon name="phone-portrait-outline"></ion-icon>
+                      <span>{{ 'AJUSTES.AUTO' | translate }}</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="opcion-divider"></div>
+                <div class="apariencia-grupo">
+                  <span class="apariencia-label">{{ 'AJUSTES.TAMANO_TEXTO' | translate }}</span>
+                  <div class="fuente-botones">
+                    <button class="fuente-btn" [class.activo]="fuenteSeleccionada === 'small'" (click)="cambiarFuente('small')">A-</button>
+                    <button class="fuente-btn" [class.activo]="fuenteSeleccionada === 'normal'" (click)="cambiarFuente('normal')">A</button>
+                    <button class="fuente-btn" [class.activo]="fuenteSeleccionada === 'large'" (click)="cambiarFuente('large')">A+</button>
+                  </div>
+                </div>
+              </ng-container>
+
+
+              <ng-container *ngIf="seccion.id === 'idioma'">
+                <div
+                  *ngFor="let idioma of idiomas; let last = last"
+                  class="idioma-item"
+                  (click)="cambiarIdioma(idioma.codigo)">
+                  <span class="bandera">{{ idioma.bandera }}</span>
+                  <span class="opcion-label">{{ idioma.nombre }}</span>
+                  <ion-icon
+                    name="checkmark-circle"
+                    class="idioma-check"
+                    *ngIf="idiomaSeleccionado === idioma.codigo">
+                  </ion-icon>
+                </div>
+              </ng-container>
+
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>

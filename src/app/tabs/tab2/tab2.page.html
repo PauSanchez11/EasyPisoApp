@@ -1,0 +1,88 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="volver()" color="dark" fill="clear" size="small">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        Atrás
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" [scrollY]="true">
+
+  <div class="progress-bar">
+    <div class="progress-bar-fill" style="width: 100%;"></div>
+  </div>
+
+  <div class="header-container">
+    <div class="icon-wrapper">
+      <ion-icon name="options-outline"></ion-icon>
+    </div>
+    <h2>Tus Preferencias</h2>
+    <p>Define qué estás buscando.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <ion-icon name="cash-outline"></ion-icon>
+      <h3>Presupuesto y Zona</h3>
+    </div>
+
+    <ion-item lines="none" class="input-field">
+      <ion-label position="stacked">Tu presupuesto máximo (€)</ion-label>
+      <ion-input type="number" placeholder="Ej: 450" [(ngModel)]="presupuesto"></ion-input>
+    </ion-item>
+
+
+    <ion-item lines="none" class="input-field">
+      <ion-label position="stacked">Zona de Valencia preferida</ion-label>
+      <ion-select placeholder="Selecciona un barrio" [(ngModel)]="zona" interface="action-sheet" cancelText="Cancelar">
+        <ion-select-option value="algirós">Algirós (Zona Universitaria)</ion-select-option>
+        <ion-select-option value="arrancapins">Arrancapins</ion-select-option>
+        <ion-select-option value="ayora">Ayora</ion-select-option>
+        <ion-select-option value="benicalap">Benicalap</ion-select-option>
+        <ion-select-option value="benimaclet">Benimaclet</ion-select-option>
+        <ion-select-option value="benimamet">Benimámet</ion-select-option>
+        <ion-select-option value="botanic">Botànic</ion-select-option>
+        <ion-select-option value="campanar">Campanar</ion-select-option>
+        <ion-select-option value="canovas">Cánovas / Gran Vía</ion-select-option>
+        <ion-select-option value="centro">Centro / El Carmen</ion-select-option>
+        <ion-select-option value="el-cedro">El Cedro</ion-select-option>
+        <ion-select-option value="el-saler">El Saler / Pinedo</ion-select-option>
+        <ion-select-option value="la-isleta">La Isleta / Malvarrosa</ion-select-option>
+        <ion-select-option value="la-olivereta">La Olivereta</ion-select-option>
+        <ion-select-option value="la-saidia">La Saïdia</ion-select-option>
+        <ion-select-option value="nazaret">Nazaret</ion-select-option>
+        <ion-select-option value="patraix">Patraix</ion-select-option>
+        <ion-select-option value="pla-del-real">Pla del Real / Mestalla</ion-select-option>
+        <ion-select-option value="poblats-maritims">Poblats Marítims / Cabañal</ion-select-option>
+        <ion-select-option value="quatre-carreres">Quatre Carreres (C. Artes y Ciencias)</ion-select-option>
+        <ion-select-option value="ruzafa">Ruzafa</ion-select-option>
+        <ion-select-option value="torrefiel">Torrefiel</ion-select-option>
+        <ion-select-option value="otros">Otras zonas (Alrededores)</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <ion-icon name="game-controller-outline"></ion-icon>
+      <h3>Tus Hobbies</h3>
+    </div>
+    <p class="section-subtitle">Describe brevemente qué te gusta hacer.</p>
+    <ion-item lines="none" class="input-field">
+      <ion-label position="stacked">Hobbies e intereses</ion-label>
+      <ion-input type="text" placeholder="Ej: Deporte, leer, series..." [(ngModel)]="hobbies"></ion-input>
+    </ion-item>
+  </div>
+
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-toolbar>
+    <ion-button (click)="finalizarOnboarding()" expand="block" shape="round" class="finish-button" [disabled]="!presupuesto || !zona || !hobbies">
+      Finalizar y Buscar
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

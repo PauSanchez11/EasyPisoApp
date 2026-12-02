@@ -34,4 +34,78 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+//@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* ===== TAMAÑO DE FUENTE GLOBAL ===== */
+/* Se controla desde Ajustes > Apariencia > Tamaño de texto */
+html {
+  font-size: var(--ion-font-size, 16px);
+}
+
+ion-label,
+ion-item,
+ion-text,
+ion-input,
+ion-textarea,
+ion-select,
+p,
+span,
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit !important;
+}
+/* Badge notificaciones global */
+.notif-wrapper-externo {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.notif-badge-externo {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: #ec4899;
+  color: white;
+  font-size: 10px !important;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.6);
+  z-index: 99999;
+  pointer-events: none;
+  border: 2px solid #f1f5f9;
+  animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Badge tab Match */
+ion-tab-button {
+  position: relative;
+  overflow: visible !important;
+}
+
+ion-tab-button ion-badge {
+  position: absolute !important;
+  top: 4px !important;
+  right: calc(50% - 22px) !important;
+  background: #ec4899;
+  color: white;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  border-radius: 10px !important;
+  padding: 0 5px !important;
+  border: 2px solid #f1f5f9;
+  box-shadow: 0 2px 6px rgba(236, 72, 153, 0.5);
+  z-index: 999;
+}

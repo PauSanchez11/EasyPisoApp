@@ -1,0 +1,68 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>{{ 'CHATS.TITULO' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle-outline"
+      pullingText="Desliza para actualizar"
+      refreshingSpinner="crescent"
+      refreshingText="Actualizando...">
+    </ion-refresher-content>
+
+  </ion-refresher>
+
+  <div *ngIf="cargando" class="loading-container">
+    <ion-spinner name="crescent" color="medium"></ion-spinner>
+  </div>
+
+  <div *ngIf="!cargando && chats.length === 0" class="empty-container">
+    <div class="empty-icon">
+      <ion-icon name="chatbubbles-outline"></ion-icon>
+    </div>
+    <h3>{{ 'CHATS.SIN_CONVERSACIONES' | translate }}</h3>
+    <p>{{ 'CHATS.SIN_CONVERSACIONES_DESC' | translate }}</p>
+  </div>
+
+  <div *ngIf="!cargando && chats.length > 0" class="chat-list">
+    <div
+      *ngFor="let chat of chats"
+      class="chat-item"
+      [class.chat-item-unread]="chat.noLeidos > 0"
+      (click)="abrirChat(chat)">
+
+      <div class="avatar-wrapper">
+        <img
+          class="chat-avatar"
+          [src]="chat.otroUsuarioFoto"
+          [alt]="chat.otroUsuarioNombre"
+          onerror="this.src='assets/default-user.png'">
+      </div>
+
+      <div class="chat-info">
+        <div class="chat-top-row">
+          <span class="chat-name" [class.chat-name-unread]="chat.noLeidos > 0">
+            {{ chat.otroUsuarioNombre }}
+          </span>
+          <span class="chat-time" [class.chat-time-unread]="chat.noLeidos > 0">
+            {{ chat.ultimaHora }}
+          </span>
+        </div>
+        <div class="chat-bottom-row">
+          <span class="chat-preview" [class.chat-preview-unread]="chat.noLeidos > 0">
+            {{ chat.ultimoMensaje }}
+          </span>
+          <span class="badge-noLeidos" *ngIf="chat.noLeidos > 0">
+            {{ chat.noLeidos > 99 ? '99+' : chat.noLeidos }}
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

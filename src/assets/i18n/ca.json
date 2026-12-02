@@ -1,0 +1,72 @@
+{
+  "TABS": {
+    "MATCH": "Match",
+    "CHATS": "Xats"
+  },
+  "LOGIN": {
+    "TITULO": "Benvingut de nou",
+    "SUBTITULO": "Troba el teu company de pis ideal.",
+    "CORREO": "Correu Electrònic",
+    "CONTRASENA": "Contrasenya",
+    "BOTON": "ENTRAR",
+    "NO_CUENTA": "No tens compte?",
+    "REGISTRATE": "Registra't"
+  },
+  "REGISTER": {
+    "TITULO": "Crea el teu compte",
+    "SUBTITULO": "Només et portarà un minut.",
+    "NOMBRE": "Nom Complet",
+    "CORREO": "Correu Electrònic",
+    "CONTRASENA": "Contrasenya",
+    "BOTON": "CREAR COMPTE",
+    "YA_CUENTA": "Ja tens compte?",
+    "INICIA": "Inicia sessió"
+  },
+  "AJUSTES": {
+    "TITULO": "Configuració",
+    "BUSCAR": "Cerca a la configuració...",
+    "CUENTA": "EL MEU COMPTE",
+    "EDITAR_PERFIL": "Editar Perfil",
+    "CAMBIAR_CONTRASENA": "Canviar Contrasenya",
+    "ELIMINAR_CUENTA": "Eliminar Compte",
+    "GUARDAR_CAMBIOS": "Guardar canvis",
+    "GUARDANDO": "Guardant...",
+    "CONTRASENA_ACTUAL": "Contrasenya actual",
+    "NUEVA_CONTRASENA": "Nova contrasenya",
+    "NUEVA_CONTRASENA_PLACEHOLDER": "Mínim 6 caràcters",
+    "CONFIRMAR_CONTRASENA": "Confirmar nova contrasenya",
+    "CONTRASENAS_NO_COINCIDEN": "Les contrasenyes no coincideixen",
+    "NOTIFICACIONES": "NOTIFICACIONS",
+    "NOTIF_PUSH": "Notificacions push",
+    "NOTIF_MATCHES": "Nous matches",
+    "NOTIF_MENSAJES": "Missatges nous",
+    "NOTIF_ZONA": "Perfils a la teva zona",
+    "NOTIF_PERFIL": "Recordatori de perfil incomplet",
+    "APARIENCIA": "APARENÇA",
+    "TEMA": "Tema",
+    "CLARO": "Clar",
+    "OSCURO": "Fosc",
+    "AUTO": "Auto",
+    "TAMANO_TEXTO": "Mida del text",
+    "IDIOMA": "IDIOMA",
+    "CERRAR_SESION": "Tancar Sessió"
+  },
+  "CHAT": {
+    "ESCRIBE": "Escriu un missatge...",
+    "EN_LINEA": "En línia",
+    "ESCRIBIENDO": "escrivint...",
+    "INICIA": "Inicia la conversa",
+    "ROMPE": "Trenca el gel! Envia el primer missatge a"
+  },
+  "CHATS": {
+    "TITULO": "Xats",
+    "SIN_CONVERSACIONES": "Sense converses",
+    "SIN_CONVERSACIONES_DESC": "Quan facis match amb algú i li escriguis, apareixerà aquí."
+  },
+  "MATCH": {
+    "TITULO": "Descobrir",
+    "FIN": "Has arribat al final!",
+    "FIN_DESC": "No hi ha més perfils disponibles ara. Torna-ho a intentar més tard!",
+    "RECARGAR": "Tornar a carregar"
+  }
+}
